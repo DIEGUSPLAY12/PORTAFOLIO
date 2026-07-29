@@ -1,8 +1,6 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import Magnetic from './Magnetic'
 
 const socials = [
   {
@@ -29,132 +27,46 @@ const socials = [
 ]
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
-  const [form, setForm] = useState({ nombre: '', email: '', asunto: '', mensaje: '' })
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setSent(true)
-    setTimeout(() => {
-      setSent(false)
-      setForm({ nombre: '', email: '', asunto: '', mensaje: '' })
-    }, 3000)
-  }
-
   return (
     <section id="contacto" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-4">
         <SectionHeading index="05" title="Contacto" subtitle="¿Tienes un proyecto o una oportunidad? Hablemos. Te responderé lo antes posible." />
 
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
-          {/* Socials */}
-          <Reveal direction="right">
-            <div className="glass rounded-3xl p-6 h-full flex flex-col">
-              <h3 className="font-heading font-semibold text-white mb-1">Conecta conmigo</h3>
-              <p className="text-slate-500 text-sm mb-6">Estoy abierto a colaboraciones y nuevas oportunidades.</p>
-              <ul className="space-y-3">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <motion.a
-                      href={s.href}
-                      target={s.href.startsWith('http') ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                      className={`flex items-center gap-3 text-slate-400 ${s.color} transition-colors duration-200 group`}
-                      whileHover={{ x: 4 }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                    >
-                      <span className="w-10 h-10 rounded-xl glass flex items-center justify-center group-hover:border-white/15 transition-colors flex-shrink-0">
-                        {s.icon}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-xs text-slate-500">{s.label}</span>
-                        <span className="block text-sm font-medium truncate">{s.value}</span>
-                      </span>
-                    </motion.a>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-sm text-emerald-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Disponible para colaboraciones
-                </div>
+        <Reveal direction="up">
+          <div className="glass rounded-3xl p-6 flex flex-col">
+            <h3 className="font-heading font-semibold text-white mb-1">Conecta conmigo</h3>
+            <p className="text-slate-500 text-sm mb-6">Estoy abierto a colaboraciones y nuevas oportunidades.</p>
+            <ul className="grid sm:grid-cols-3 gap-4">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <motion.a
+                    href={s.href}
+                    target={s.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-3 text-slate-400 ${s.color} transition-colors duration-200 group`}
+                    whileHover={{ x: 4 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                  >
+                    <span className="w-10 h-10 rounded-xl glass flex items-center justify-center group-hover:border-white/15 transition-colors flex-shrink-0">
+                      {s.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs text-slate-500">{s.label}</span>
+                      <span className="block text-sm font-medium truncate">{s.value}</span>
+                    </span>
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-sm text-emerald-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Disponible para colaboraciones
               </div>
             </div>
-          </Reveal>
-
-          {/* Form */}
-          <Reveal direction="left" delay={0.1}>
-            <div className="glass rounded-3xl p-6">
-              <h3 className="font-heading font-semibold text-white mb-5">Envíame un mensaje</h3>
-              <form onSubmit={handleSubmit} className="grid gap-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <Field id="nombre" label="Nombre" type="text" placeholder="Tu nombre"
-                    value={form.nombre} onChange={(v) => setForm({ ...form, nombre: v })} />
-                  <Field id="email" label="Email" type="email" placeholder="tu@ejemplo.com"
-                    value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
-                </div>
-                <Field id="asunto" label="Asunto" type="text" placeholder="¿Sobre qué quieres hablar?"
-                  value={form.asunto} onChange={(v) => setForm({ ...form, asunto: v })} />
-                <div className="grid gap-1.5">
-                  <label htmlFor="mensaje" className="text-sm text-slate-300">Mensaje</label>
-                  <textarea
-                    id="mensaje" required rows={5} placeholder="Escribe tu mensaje aquí..."
-                    value={form.mensaje}
-                    onChange={(e) => setForm({ ...form, mensaje: e.target.value })}
-                    className="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/8 text-slate-200 placeholder-slate-600 text-sm resize-none outline-none focus:border-brand/50 focus:ring-2 focus:ring-brand/20 transition-all"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4 mt-1">
-                  <Magnetic strength={0.3}>
-                    <motion.button
-                      type="submit"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-brand to-cyan-400 text-white font-semibold text-sm shadow-lg hover:shadow-glow transition-shadow duration-300"
-                      whileTap={{ scale: 0.97 }}
-                    >
-                      Enviar mensaje
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                      </svg>
-                    </motion.button>
-                  </Magnetic>
-
-                  <AnimatePresence>
-                    {sent && (
-                      <motion.p
-                        role="alert"
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="text-emerald-400 text-sm flex items-center gap-1.5"
-                      >
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        ¡Mensaje enviado! Gracias.
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </form>
-            </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
-  )
-}
-
-function Field({ id, label, type, placeholder, value, onChange }) {
-  return (
-    <div className="grid gap-1.5">
-      <label htmlFor={id} className="text-sm text-slate-300">{label}</label>
-      <input
-        id={id} type={type} required placeholder={placeholder}
-        value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3.5 py-3 rounded-xl bg-white/5 border border-white/8 text-slate-200 placeholder-slate-600 text-sm outline-none focus:border-brand/50 focus:ring-2 focus:ring-brand/20 transition-all"
-      />
-    </div>
   )
 }

@@ -6,8 +6,8 @@ import Magnetic from './Magnetic'
 
 const code = `<span class="text-violet-400">const</span> <span class="text-cyan-300">diego</span> <span class="text-slate-500">=</span> {
   <span class="text-sky-300">name</span><span class="text-slate-500">:</span> <span class="text-emerald-300">'Diego García'</span><span class="text-slate-500">,</span>
-  <span class="text-sky-300">role</span><span class="text-slate-500">:</span> <span class="text-emerald-300">'FullStack Student'</span><span class="text-slate-500">,</span>
-  <span class="text-sky-300">stack</span><span class="text-slate-500">:</span> [<span class="text-emerald-300">'React'</span><span class="text-slate-500">,</span> <span class="text-emerald-300">'PHP'</span><span class="text-slate-500">,</span> <span class="text-emerald-300">'FastAPI'</span>]<span class="text-slate-500">,</span>
+  <span class="text-sky-300">role</span><span class="text-slate-500">:</span> <span class="text-emerald-300">'Frontend Developer'</span><span class="text-slate-500">,</span>
+  <span class="text-sky-300">stack</span><span class="text-slate-500">:</span> [<span class="text-emerald-300">'React'</span><span class="text-slate-500">,</span> <span class="text-emerald-300">'Node.js'</span><span class="text-slate-500">,</span> <span class="text-emerald-300">'Supabase'</span>]<span class="text-slate-500">,</span>
   <span class="text-sky-300">passion</span><span class="text-slate-500">:</span> <span class="text-emerald-300">'interfaces útiles y bonitas'</span>
 <span class="text-slate-500">}</span>
 

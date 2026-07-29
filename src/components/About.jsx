@@ -14,7 +14,7 @@ const timeline = [
   {
     period: '2026 · Actualidad',
     title: 'Prácticas de Empresa — ALTEN',
-    desc: 'Desarrollo fullstack con React, FastAPI, Supabase y PostgreSQL en un entorno profesional.',
+    desc: 'Desarrollo frontend con React, Node.js y Supabase en un entorno profesional.',
     dot: 'from-brand to-cyan-400',
     active: true,
   },
@@ -98,7 +98,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <p className="font-heading text-xl font-bold text-white">Diego García Senciales</p>
-                <p className="text-slate-300 text-sm mb-3">FullStack Student · DAW</p>
+                <p className="text-slate-300 text-sm mb-3">Frontend Developer · DAW</p>
                 <div className="flex flex-wrap gap-1.5">
                   {['React', 'JavaScript', 'PHP', 'Figma'].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-md glass-strong text-[11px] text-slate-200">{t}</span>
