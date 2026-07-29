@@ -10,31 +10,40 @@ const stats = [
   { to: 100, suffix: '%', label: 'Autodidacta', accent: 'text-emerald-400' },
 ]
 
-const timeline = [
+const experience = [
   {
-    period: '2026 · Actualidad',
+    period: 'Marzo 2026 · Junio 2026',
     title: 'Prácticas de Empresa — ALTEN',
     desc: 'Desarrollo frontend con React, Node.js y Supabase en un entorno profesional.',
     dot: 'from-brand to-cyan-400',
-    active: true,
-  },
-  {
-    period: '2024 – 2026',
-    title: 'Desarrollo de Aplicaciones Web (DAW)',
-    desc: 'Especialización en frontend, proyectos prácticos y tecnologías modernas.',
-    dot: 'from-violet-500 to-brand',
-  },
-  {
-    period: '2022 – 2024',
-    title: 'Bachillerato Tecnológico',
-    desc: 'Base en el área tecnológica con primeros conocimientos de programación en C++.',
-    dot: 'from-cyan-400 to-emerald-400',
+    active: false,
   },
   {
     period: '2019 – 2022',
     title: 'Profesor particular de informática',
     desc: 'Enseñanza de informática básica, ofimática y uso práctico del ordenador.',
     dot: 'from-emerald-400 to-teal-400',
+  },
+]
+
+const education = [
+  {
+    period: '2024 – 2026',
+    title: 'Desarrollo de Aplicaciones Web (DAW) — La Salle Gracia',
+    desc: 'Especialización en frontend, proyectos prácticos y tecnologías modernas.',
+    dot: 'from-violet-500 to-brand',
+  },
+  {
+    period: '2022 – 2024',
+    title: 'Bachillerato Tecnológico — La Salle Horta',
+    desc: 'Base en el área tecnológica con primeros conocimientos de programación en C++.',
+    dot: 'from-cyan-400 to-emerald-400',
+  },
+  {
+    period: '2019 – 2024',
+    title: 'Inglés — Academia Start Up',
+    desc: 'Formación en inglés con enfoque comunicativo y preparación para certificaciones.',
+    dot: 'from-amber-400 to-orange-400',
   },
 ]
 
@@ -119,13 +128,13 @@ export default function About() {
           ))}
         </div>
 
-        {/* Trajectory */}
+        {/* Experience */}
         <div className="mt-20 grid gap-10 lg:grid-cols-[280px_1fr]">
           <Reveal direction="right">
             <div className="lg:sticky lg:top-28">
-              <h3 className="font-heading text-2xl font-bold text-white mb-3">Trayectoria</h3>
+              <h3 className="font-heading text-2xl font-bold text-white mb-3">Experiencia</h3>
               <p className="text-slate-400 text-sm leading-relaxed">
-                Un recorrido de aprendizaje constante, desde la enseñanza hasta el desarrollo profesional.
+                Mi experiencia profesional y laboral en el mundo de la tecnología.
               </p>
             </div>
           </Reveal>
@@ -134,7 +143,7 @@ export default function About() {
             {/* vertical line */}
             <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-brand via-violet-500/40 to-transparent" />
             <div className="space-y-6">
-              {timeline.map((t, i) => (
+              {experience.map((t, i) => (
                 <Reveal key={i} direction="left" delay={i * 0.08}>
                   <div className="relative pl-8 group">
                     <span className={`absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-br ${t.dot} ring-4 ring-[#030712]`}>
@@ -145,6 +154,37 @@ export default function About() {
                         <p className="text-xs font-mono text-slate-500">{t.period}</p>
                         {t.active && <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-[10px] font-medium">actual</span>}
                       </div>
+                      <p className="font-heading font-semibold text-white">{t.title}</p>
+                      <p className="text-slate-400 text-sm mt-1 leading-relaxed">{t.desc}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Education */}
+        <div className="mt-20 grid gap-10 lg:grid-cols-[280px_1fr]">
+          <Reveal direction="right">
+            <div className="lg:sticky lg:top-28">
+              <h3 className="font-heading text-2xl font-bold text-white mb-3">Estudios</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Mi formación académica y los centros donde he estudiado.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="relative">
+            {/* vertical line */}
+            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-500 via-cyan-400/40 to-transparent" />
+            <div className="space-y-6">
+              {education.map((t, i) => (
+                <Reveal key={i} direction="left" delay={i * 0.08}>
+                  <div className="relative pl-8 group">
+                    <span className={`absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full bg-gradient-to-br ${t.dot} ring-4 ring-[#030712]`} />
+                    <div className="glass rounded-2xl p-5 group-hover:bg-white/[0.06] group-hover:translate-x-1 transition-all duration-300">
+                      <p className="text-xs font-mono text-slate-500 mb-1">{t.period}</p>
                       <p className="font-heading font-semibold text-white">{t.title}</p>
                       <p className="text-slate-400 text-sm mt-1 leading-relaxed">{t.desc}</p>
                     </div>
