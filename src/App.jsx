@@ -1,5 +1,5 @@
 import Aurora from './components/Aurora'
-import CustomCursor from './components/CustomCursor'
+
 import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -16,7 +16,7 @@ export default function App() {
   return (
     <>
       <Aurora />
-      <CustomCursor />
+
       <ScrollProgress />
       <Navbar />
       <main>
