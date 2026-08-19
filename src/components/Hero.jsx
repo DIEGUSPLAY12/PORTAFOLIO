@@ -73,8 +73,8 @@ export default function Hero() {
             <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-4 pt-1">
               <Magnetic>
                 <a
-                  href={`${import.meta.env.BASE_URL}CV-Diego-Garcia-Senciales.pdf`}
-                  download="CV-Diego-Garcia-Senciales.pdf"
+                  href={`${import.meta.env.BASE_URL}CV_Diego_Garcia_Senciales_es.pdf`}
+                  download="CV_Diego_Garcia_Senciales_es.pdf"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand to-cyan-400 text-white font-semibold text-sm shadow-lg hover:shadow-glow transition-shadow duration-300"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
