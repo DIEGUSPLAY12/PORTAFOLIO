@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 
-const roles = ['Frontend Developer', 'UI/UX Enthusiast', 'Estudiante DAW', 'Creative Coder']
+const roles = ['Frontend Developer', 'UI/UX Enthusiast', 'Web App Developer', 'Creative Coder']
 
 export default function RoleRotator() {
   const reduce = useReducedMotion()

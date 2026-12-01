@@ -83,9 +83,9 @@ export default function About() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand" /> mi historia
               </div>
               <p className="text-slate-300 leading-relaxed">
-                Soy un estudiante apasionado por la programación y la tecnología. Me interesa seguir
-                desarrollando mis conocimientos con el objetivo de contribuir a soluciones innovadoras
-                y eficientes.
+                Soy desarrollador de aplicaciones web y me apasionan la programación y la tecnología.
+                Mi objetivo es seguir ampliando mis conocimientos para contribuir con soluciones
+                innovadoras y eficientes.
               </p>
               <p className="text-slate-400 leading-relaxed text-sm">
                 Me gusta enfrentar nuevos retos que me ayuden a crecer y participar en proyectos que
@@ -107,7 +107,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <p className="font-heading text-xl font-bold text-white">Diego García Senciales</p>
-                <p className="text-slate-300 text-sm mb-3">Frontend Developer · DAW</p>
+                <p className="text-slate-300 text-sm mb-3">Desarrollador de aplicaciones web · Frontend</p>
                 <div className="flex flex-wrap gap-1.5">
                   {['React', 'JavaScript', 'PHP', 'Figma'].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-md glass-strong text-[11px] text-slate-200">{t}</span>

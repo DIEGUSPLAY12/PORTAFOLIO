@@ -124,7 +124,7 @@ export default function Hero() {
               </div>
               <div className="glass rounded-xl px-4 py-2.5">
                 <p className="text-white font-medium text-sm">Diego García Senciales</p>
-                <p className="text-slate-400 text-xs">Dev entusiasta · Aprende cada día</p>
+                <p className="text-slate-400 text-xs">Desarrollador web · Mejorando cada día</p>
               </div>
             </motion.div>
 

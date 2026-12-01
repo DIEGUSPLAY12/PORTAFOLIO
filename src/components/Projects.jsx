@@ -36,7 +36,7 @@ export default function Projects() {
   return (
     <section id="proyectos" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHeading index="02" title="Proyectos" subtitle="Trabajos prácticos y personales desarrollados durante mi formación." />
+        <SectionHeading index="02" title="Proyectos" subtitle="Trabajos prácticos y personales de desarrollo de aplicaciones web." />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (

@@ -45,7 +45,7 @@ export default function Reflections() {
   return (
     <section id="reflexiones" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHeading index="04" title="Reflexiones" subtitle="Aprendizajes y conclusiones de mi recorrido formativo." />
+        <SectionHeading index="04" title="Reflexiones" subtitle="Aprendizajes y conclusiones de mi trayectoria desarrollando aplicaciones web." />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {reflections.map((r, i) => (
