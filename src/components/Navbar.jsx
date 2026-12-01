@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
+import { m as motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
 
 const links = [
   { href: '#inicio', label: 'Inicio' },
@@ -37,7 +37,7 @@ export default function Navbar() {
       className="fixed top-0 inset-x-0 z-50"
     >
       <div className="mx-4 mt-4">
-        <nav className={`rounded-2xl px-5 py-3 flex items-center justify-between max-w-6xl mx-auto transition-all duration-300 ${
+        <nav className={`rounded-2xl px-5 py-3 flex items-center justify-between max-w-6xl mx-auto transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled ? 'glass-strong shadow-glass' : 'glass'
         }`}>
           <motion.a href="#inicio" className="flex items-center gap-2 select-none" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>

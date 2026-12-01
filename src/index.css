@@ -160,6 +160,12 @@ body.cursor-none .cursor-target {
   border-radius: 4px;
 }
 
+/* Menos coste de backdrop-filter en móviles / pantallas táctiles */
+@media (pointer: coarse), (max-width: 767px) {
+  .glass { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .glass-strong { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+}
+
 /* ===== Reduced motion — accessibility HIGH ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

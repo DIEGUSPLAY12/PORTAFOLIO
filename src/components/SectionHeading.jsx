@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 
 // Consistent animated heading: small index + title + animated rule.
 export default function SectionHeading({ index, title, subtitle }) {

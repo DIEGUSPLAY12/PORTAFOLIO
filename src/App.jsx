@@ -1,3 +1,4 @@
+import { LazyMotion } from 'framer-motion'
 import Aurora from './components/Aurora'
 
 import ScrollProgress from './components/ScrollProgress'
@@ -10,11 +11,11 @@ import Reflections from './components/Reflections'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-//hola
+const loadFeatures = () => import('./motionFeatures').then((r) => r.default)
 
 export default function App() {
   return (
-    <>
+    <LazyMotion features={loadFeatures}>
       <Aurora />
 
       <ScrollProgress />
@@ -28,6 +29,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </LazyMotion>
   )
 }

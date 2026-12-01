@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import Reveal from './Reveal'
 import Counter from './Counter'
 import SectionHeading from './SectionHeading'
@@ -99,9 +99,9 @@ export default function About() {
           <Reveal direction="up" delay={0.1} className="md:col-span-2 md:row-span-2">
             <div className="group relative glass rounded-3xl overflow-hidden h-full min-h-[340px]">
               <img
-                src={`${import.meta.env.BASE_URL}IMG/carnet.png`}
+                src={`${import.meta.env.BASE_URL}IMG/carnet.webp`}
                 alt="Diego García"
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-[transform,opacity] duration-700"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent" />

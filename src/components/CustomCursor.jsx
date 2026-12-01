@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
+import { m as motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
 
 export default function CustomCursor() {
   const reduce = useReducedMotion()

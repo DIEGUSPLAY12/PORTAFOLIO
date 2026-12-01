@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 
 const roles = ['Frontend Developer', 'UI/UX Enthusiast', 'Estudiante DAW', 'Creative Coder']
 

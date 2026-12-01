@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -61,9 +61,9 @@ export default function Skills() {
 
         {/* Marquee */}
         <Reveal className="mb-12 -mx-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-          <div className="flex gap-3 w-max animate-[marquee_24s_linear_infinite]">
+          <div className="flex gap-3 w-max animate-[marquee_24s_linear_infinite] will-change-transform">
             {[...tools, ...tools].map((t, i) => (
-              <span key={i} className="flex-shrink-0 px-4 py-2 rounded-full glass text-sm text-slate-400 whitespace-nowrap">
+              <span key={i} className="flex-shrink-0 px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 text-sm text-slate-400 whitespace-nowrap">
                 {t}
               </span>
             ))}

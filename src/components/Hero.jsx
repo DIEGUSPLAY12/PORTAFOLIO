@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { m as motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { staggerContainer, staggerItem } from './Reveal'
 import RoleRotator from './RoleRotator'
 import Magnetic from './Magnetic'
@@ -116,7 +116,7 @@ export default function Hero() {
               <div className="relative">
                 <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-brand to-cyan-400 opacity-60 blur-sm" />
                 <img
-                  src={`${import.meta.env.BASE_URL}IMG/carnet.png`}
+                  src={`${import.meta.env.BASE_URL}IMG/carnet-sm.webp`}
                   alt="Diego García"
                   className="relative w-16 h-16 rounded-2xl object-cover"
                   loading="eager"

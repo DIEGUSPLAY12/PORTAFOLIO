@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion'
+import { m as motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion'
 
 // 3D tilt card that reacts to cursor position, with a moving light glare.
 export default function TiltCard({ children, className = '', max = 8 }) {
@@ -16,14 +16,16 @@ export default function TiltCard({ children, className = '', max = 8 }) {
     ([gx, gy]) => `radial-gradient(circle at ${gx * 100}% ${gy * 100}%, rgba(255,255,255,0.12), transparent 50%)`
   )
 
+  const rectRef = useRef(null)
   const handleMove = (e) => {
     if (reduce) return
-    const rect = ref.current.getBoundingClientRect()
+    const rect = rectRef.current || (rectRef.current = ref.current.getBoundingClientRect())
     px.set((e.clientX - rect.left) / rect.width)
     py.set((e.clientY - rect.top) / rect.height)
   }
 
   const reset = () => {
+    rectRef.current = null
     px.set(0.5)
     py.set(0.5)
     setHovered(false)
@@ -35,7 +37,7 @@ export default function TiltCard({ children, className = '', max = 8 }) {
     <motion.div
       ref={ref}
       onMouseMove={handleMove}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => { rectRef.current = ref.current.getBoundingClientRect(); setHovered(true) }}
       onMouseLeave={reset}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d', transformPerspective: 1000 }}
       className={`relative ${className}`}
